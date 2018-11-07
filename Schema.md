@@ -12,3 +12,53 @@
 | `updated_at` | datetime | not null |
 * index on `username, unique: true`
 * index on `session_token, unique: true`
+##`songs`
+| column name | data type | details |
+| --- | --- | --- |
+| `id` | integer | not null, primary key |
+| `title` | string | not null |
+| `artist_id` | integer | not null, indexed, foreign key |
+| `album_id` | integer | not null, indexed, foreign key|
+| `created_at` | datetime | not null |
+| `updated_at` | datetime | not null |
+* index on `artist_id`
+* index on `album_id`
+* `artist_id` references 
+## `playlists`
+| column name | data type | details |
+| --- | --- | --- |
+| `id` | integer | not null, primary key |
+| `title` | string | not null |
+| `author_id` | integer | not null, indexed, foreign key |
+| `image_url` | integer | |
+| `created_at` | datetime | not null |
+| `updated_at` | datetime | not null |
+* index on `author_id`
+## `albums`
+| column name | data type | details |
+| --- | --- | --- |
+| `id` | integer | not null, primary key |
+| `title` | string | not null |
+| `artist_id` | integer | not null, indexed, foreign key |
+| `image_url` | string | |
+| `release_date` | string | |
+| `created_at` | datetime | not null |
+| `updated_at` | datetime | not null |
+* index on `artist_id`
+## `artists`
+| column name | data type | details |
+| --- | --- | --- |
+| `id` | integer | not null, primary key |
+| `name` | string | not null, unique |
+| `image_url` | string |  |
+| `created_at` | datetime | not null |
+| `updated_at` | datetime | not null |
+## `follows`
+| column name | data type | details |
+| --- | --- | --- |
+| `id` | integer | not null, primary key |
+| `user_id` | integer | not null, indexed, foreign key |
+| `playlist_id` | integer | not null, indexed, foreign key |
+| `created_at` | datetime | not null |
+| `updated_at` | datetime | not null |
+* index on `user_id` and `playlist_id`
