@@ -6,9 +6,15 @@ Magnify, a Spotify clone, is a music player application that allows
 ### 2. New account creation, login, and guest/demo login
 * Users can sign up, sign in, log out
 * Users can use a demo login to try the site
-* Users can't use certain features without logging in (creating chirps & likes)
+* Users can't use certain features without logging in
 ### 3. Songs/Playlists
+* Users can play songs
+* Logged in users can create/edit/delete playlists of songs
 ### 4. Search
-### 5. Continuous play while navigating site
+* Users can search for songs, playlists, and users
+### 5. Continuous play
+* Music-playing persists while navigating site
 ### 6. Following playlists/Friending users
+* Logged in users can follow playlists
+* Logged in users can "friend" other users
 ### 7. Production README
