@@ -1,5 +1,6 @@
 Welcome to the magnify wiki!
 
+# Magnify Design Documents
 Magnify Live
 * [MVP List](https://github.com/kokokola694/magnify/wiki/MVP-List)
 * [Schema](https://github.com/kokokola694/magnify/wiki/Schema)
