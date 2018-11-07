@@ -12,7 +12,7 @@
 | `updated_at` | datetime | not null |
 * index on `username, unique: true`
 * index on `session_token, unique: true`
-##`songs`
+## `songs`
 | column name | data type | details |
 | --- | --- | --- |
 | `id` | integer | not null, primary key |
@@ -21,9 +21,9 @@
 | `album_id` | integer | not null, indexed, foreign key|
 | `created_at` | datetime | not null |
 | `updated_at` | datetime | not null |
-* index on `artist_id`
-* index on `album_id`
-* `artist_id` references 
+* index on `artist_id` and `album_id`
+* `artist_id` references `artists`
+* `album_id` references `albums`
 ## `playlists`
 | column name | data type | details |
 | --- | --- | --- |
@@ -45,6 +45,7 @@
 | `created_at` | datetime | not null |
 | `updated_at` | datetime | not null |
 * index on `artist_id`
+* `artist_id` references `artists`
 ## `artists`
 | column name | data type | details |
 | --- | --- | --- |
@@ -62,3 +63,13 @@
 | `created_at` | datetime | not null |
 | `updated_at` | datetime | not null |
 * index on `user_id` and `playlist_id`
+## `friends`
+| column name | data type | details |
+| --- | --- | --- |
+| `id` | integer | not null, primary key |
+| `user_id` | integer | not null, indexed, foreign key |
+| `friend_id` | integer | not null, indexed, foreign key |
+| `created_at` | datetime | not null |
+| `updated_at` | datetime | not null |
+* index on `user_id` and `friend_id`
+* `user_id` and `friend_id` reference `users`
