@@ -1,5 +1,5 @@
 # MVP List
-***
+
 Magnify, a Spotify clone, is a music player application that allows 
 
 ### 1. Hosting on Heroku
