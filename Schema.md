@@ -38,10 +38,13 @@
 | column name | data type | details |
 | --- | --- | --- |
 | `id` | integer | not null, primary key |
-| `playlist_id` | integer | not null |
-| `song_id` | integer | not null |
+| `playlist_id` | integer | not null, indexed |
+| `song_id` | integer | not null, indexed |
 | `created_at` | datetime | not null |
 | `updated_at` | datetime | not null |
+* index on `playlist_id` and `song_id`
+* `playlist_id` references `playlists`
+* `song_id` references `songs`
 ## `albums`
 | column name | data type | details |
 | --- | --- | --- |
