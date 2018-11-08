@@ -34,6 +34,14 @@
 | `created_at` | datetime | not null |
 | `updated_at` | datetime | not null |
 * index on `author_id`
+## `playlist_songs`
+| column name | data type | details |
+| --- | --- | --- |
+| `id` | integer | not null, primary key |
+| `playlist_id` | integer | not null |
+| `song_id` | integer | not null |
+| `created_at` | datetime | not null |
+| `updated_at` | datetime | not null |
 ## `albums`
 | column name | data type | details |
 | --- | --- | --- |
@@ -41,7 +49,7 @@
 | `title` | string | not null |
 | `artist_id` | integer | not null, indexed, foreign key |
 | `image_url` | string | |
-| `release_date` | string | |
+| `year` | integer | |
 | `created_at` | datetime | not null |
 | `updated_at` | datetime | not null |
 * index on `artist_id`
