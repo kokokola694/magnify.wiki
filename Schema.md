@@ -65,7 +65,7 @@
 | `image_url` | string |  |
 | `created_at` | datetime | not null |
 | `updated_at` | datetime | not null |
-## `follows`
+## `playlist_follows`
 | column name | data type | details |
 | --- | --- | --- |
 | `id` | integer | not null, primary key |
@@ -74,13 +74,13 @@
 | `created_at` | datetime | not null |
 | `updated_at` | datetime | not null |
 * index on `user_id` and `playlist_id`
-## `friends`
+## `user_follows`
 | column name | data type | details |
 | --- | --- | --- |
 | `id` | integer | not null, primary key |
-| `user_id` | integer | not null, indexed, foreign key |
-| `friend_id` | integer | not null, indexed, foreign key |
+| `follower_id` | integer | not null, indexed, foreign key |
+| `followed_id` | integer | not null, indexed, foreign key |
 | `created_at` | datetime | not null |
 | `updated_at` | datetime | not null |
 * index on `user_id` and `friend_id`
-* `user_id` and `friend_id` reference `users`
+* `follower_id` and `followed_id` reference `users`
