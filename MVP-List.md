@@ -14,7 +14,7 @@ Magnify, a Spotify clone, is a music player application that allows
 * Users can search for songs, playlists, artists, albums, and users
 ### 5. Continuous play (11/21/18, 1 day)
 * Music-playing persists while navigating site
-### 6. Following playlists/Friending users (11/22/18, 1 day)
+### 6. Following playlists/Following users (11/22/18, 1 day)
 * Logged in users can follow playlists
-* Logged in users can "friend" other users
+* Logged in users can follow other users
 ### 7. Production README (11/23/18, 0.5 days)
