@@ -84,3 +84,19 @@
 | `updated_at` | datetime | not null |
 * index on `user_id` and `friend_id`
 * `follower_id` and `followed_id` reference `users`
+## `song_saves`
+| column name | data type | details |
+| --- | --- | --- |
+| `id` | integer | not null, primary key |
+| `song_id` | integer | not null, foreign key |
+| `user_id` | integer | not null, foreign key |
+| `created_at` | datetime | not null |
+| `updated_at` | datetime | not null |
+## `album_saves`
+| column name | data type | details |
+| --- | --- | --- |
+| `id` | integer | not null, primary key |
+| `album_id` | integer | not null, foreign key |
+| `user_id` | integer | not null, foreign key |
+| `created_at` | datetime | not null |
+| `updated_at` | datetime | not null |
