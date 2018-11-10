@@ -1,6 +1,6 @@
 # MVP List
 
-Magnify, a Spotify clone, is a music player application that allows 
+Magnify, a Spotify clone, is a music player application that allows users to browse, save, and play music from artists, albums, and playlists.
 
 ### 1. Hosting on Heroku (11/13/18)
 ### 2. New account creation, login, and guest/demo login (11/14/18, 2 days)
