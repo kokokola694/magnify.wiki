@@ -8,6 +8,7 @@
 | `email` | string | not null, indexed, unique |
 | `password_digest` | string | not null |
 | `session_token` | string | not null, indexed, unique |
+| `image_url` | string | |
 | `created_at` | datetime | not null |
 | `updated_at` | datetime | not null |
 * index on `username, unique: true`
@@ -30,7 +31,7 @@
 | `id` | integer | not null, primary key |
 | `title` | string | not null |
 | `author_id` | integer | not null, indexed, foreign key |
-| `image_url` | integer | |
+| `image_url` | string | |
 | `created_at` | datetime | not null |
 | `updated_at` | datetime | not null |
 * index on `author_id`
@@ -65,38 +66,26 @@
 | `image_url` | string |  |
 | `created_at` | datetime | not null |
 | `updated_at` | datetime | not null |
-## `playlist_follows`
+## `follows`
 | column name | data type | details |
 | --- | --- | --- |
 | `id` | integer | not null, primary key |
-| `user_id` | integer | not null, indexed, foreign key |
-| `playlist_id` | integer | not null, indexed, foreign key |
-| `created_at` | datetime | not null |
-| `updated_at` | datetime | not null |
-* index on `user_id` and `playlist_id`
-## `user_follows`
-| column name | data type | details |
-| --- | --- | --- |
-| `id` | integer | not null, primary key |
-| `follower_id` | integer | not null, indexed, foreign key |
 | `followed_id` | integer | not null, indexed, foreign key |
+| `follower_id` | integer | not null, indexed, foreign key |
 | `created_at` | datetime | not null |
 | `updated_at` | datetime | not null |
-* index on `user_id` and `friend_id`
+* index on `follower_id` and `followable_id`
 * `follower_id` and `followed_id` reference `users`
-## `song_saves`
+## `saves`
 | column name | data type | details |
 | --- | --- | --- |
 | `id` | integer | not null, primary key |
-| `song_id` | integer | not null, foreign key |
-| `user_id` | integer | not null, foreign key |
+| `savable_id` | integer | not null, indexed, foreign key |
+| `savable_type` | string | not null |
+| `saver_id` | integer | not null, indexed, foreign key |
 | `created_at` | datetime | not null |
 | `updated_at` | datetime | not null |
-## `album_saves`
-| column name | data type | details |
-| --- | --- | --- |
-| `id` | integer | not null, primary key |
-| `album_id` | integer | not null, foreign key |
-| `user_id` | integer | not null, foreign key |
-| `created_at` | datetime | not null |
-| `updated_at` | datetime | not null |
+* Polymorphic association joins table
+* index on `saver_id` and `savable_id`
+* `savable_id` references `songs`, `artists`, `albums`, and `playlists` (determined by `savable_type`)
+* `saver_id` references `users`
